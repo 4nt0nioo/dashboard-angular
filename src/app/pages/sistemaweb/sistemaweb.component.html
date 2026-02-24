@@ -1,0 +1,151 @@
+<div class="d-flex h-100">
+  <nav class="sidebar shadow-sm">
+    <div class="brand-header d-flex align-items-center p-3 border-bottom">
+      <div class="logo-square me-2">LT</div>
+      <div class="brand-text">
+        <span class="fw-bold d-block text-navy" style="font-size: 14px;">LVL CONSULTING</span>
+      </div>
+      <i class="bi bi-list fs-4 ms-auto text-muted cursor-pointer"></i>
+    </div>
+
+    <div class="menu-content mt-3">
+      <p class="menu-label px-4 mb-2 text-muted small fw-bold">MENU</p>
+      <ul class="nav flex-column custom-nav">
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" 
+            routerLink="/principal" 
+            style="cursor: pointer;">
+            <i class="bi bi-grid me-3"></i> 
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between">
+            <span><i class="bi bi-box-seam me-3"></i> Apps</span>
+            <i class="bi bi-chevron-right small"></i>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between align-items-center" (click)="togglePaginasWeb()" style="cursor: pointer;">
+            <span><i class="bi bi-display me-3"></i> Páginas webs</span>
+            <i class="bi" [ngClass]="isPaginasWebExpanded ? 'bi-chevron-down' : 'bi-chevron-right'"></i>
+          </a>
+          <ul class="nav flex-column sub-menu" *ngIf="isPaginasWebExpanded">
+            <li>
+              <a class="nav-link" routerLink="/administrador" routerLinkActive="sub-active">Administrador</a>
+            </li>
+            <li>
+              <a class="nav-link" routerLink="/paginas-webs" routerLinkActive="sub-active">Recursos humanos</a>
+            </li>
+            <li><a class="nav-link">Estudios contables</a></li>
+            <li><a class="nav-link">Logística</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="flex-grow-1 bg-light main-container">
+    <header class="top-header d-flex justify-content-between align-items-center bg-white shadow-sm px-4">
+      <div>
+        <h6 class="mb-0 fw-bold">¡Te damos la bienvenida Miguel!</h6>
+        <small class="text-muted">Lunes, 15 de abril, 2024</small>
+      </div>
+      <div class="d-flex align-items-center">
+        <div class="me-4 d-flex align-items-center small cursor-pointer">
+          <img src="https://flagcdn.com/w20/es.png" class="me-2" style="width: 18px;">
+          <span>Español</span> <i class="bi bi-chevron-down ms-1 small"></i>
+        </div>
+        <div class="icon-group d-flex gap-3 me-4 text-muted fs-5 border-end pe-4">
+          <i class="bi bi-grid-3x3-gap"></i><i class="bi bi-bell"></i><i class="bi bi-gear"></i>
+        </div>
+        <div class="d-flex align-items-center ms-2 text-end">
+          <div class="me-2 text-end">
+            <p class="mb-0 fw-bold small">Miguel Liberato</p>
+            <small class="text-muted" style="font-size: 10px;">CEO LVL Consulting</small>
+          </div>
+          <img src="https://placehold.co/32x32" class="rounded-circle border">
+          <i class="bi bi-chevron-down small ms-2"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-4">
+      <h5 class="fw-bold text-navy mb-4">Páginas webs</h5>
+      <div class="search-box position-relative">
+      <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+      <input type="text" 
+             class="form-control ps-5 shadow-sm border-0" 
+             placeholder="Buscar por categoría o descripción..."
+             [(ngModel)]="textoBusqueda"
+             (input)="buscar()"> 
+      </div>
+      <div class="card border-0 shadow-sm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="d-flex align-items-center gap-2">
+            <select class="form-select form-select-sm w-auto"><option>10</option></select>
+            <span class="small text-muted">Datos por página</span>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-light border btn-sm text-muted bg-white"><i class="bi bi-funnel"></i> Filtrar</button>
+            <button class="btn btn-navy btn-sm px-3">+ Agregar categoría</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Categoría</th>
+                <th>Descripción</th>
+                <th>Fecha</th>
+                <th>Etiqueta</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of datosFiltrados">
+                <td>{{ item.id }}</td>
+                <td>
+                  <div class="d-flex align-items-center">
+                    <img [src]="item.imagenReal || 'https://placehold.co/40x40'" 
+                        class="rounded me-3 border shadow-sm"
+                        style="width: 45px; height: 45px; object-fit: cover;"
+                        alt="foto-api">
+                    
+                    <div>
+                      <span class="fw-bold text-navy d-block">{{ item.categoria }}</span>
+                      <small class="text-muted" style="font-size: 10px;">ID Externo: {{ item.idImagen }}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="text-muted small">{{ item.descripcion }}</td>
+                <td>{{ item.fecha }}</td>
+                <td>
+                  <span class="badge" [ngClass]="{
+                    'bg-warning-subtle text-warning': item.color === 'warning',
+                    'bg-success-subtle text-success': item.color === 'success',
+                    'bg-primary-subtle text-primary': item.color === 'primary'
+                  }">
+                    {{ item.tag }}
+                  </span>
+                </td>
+                <td>
+                  <button class="btn btn-sm"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm"><i class="bi bi-trash text-danger"></i></button>
+                </td>
+              </tr>
+              <tr *ngIf="datosFiltrados.length === 0">
+                <td colspan="6" class="text-center py-5 text-muted">
+                  <i class="bi bi-search fs-2 d-block mb-2"></i>
+                  No se encontraron resultados para "{{ textoBusqueda }}"
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

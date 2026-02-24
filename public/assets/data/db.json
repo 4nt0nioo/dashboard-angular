@@ -1,0 +1,83 @@
+{
+  "dashboard": {
+    "stats": [
+      {
+        "label": "Ingresos",
+        "value": "S/ 460.00",
+        "trend": "+ S/50k",
+        "positive": true
+      },
+      {
+        "label": "Número de clientes",
+        "value": "4789",
+        "trend": "-30 clientes",
+        "positive": false
+      },
+      {
+        "label": "Inversión realizada",
+        "value": "S/ 5460.00k",
+        "trend": "+ S/32k",
+        "positive": true
+      },
+      {
+        "label": "Relación de ganancia",
+        "value": "S/ 460.00",
+        "trend": "- S/50k",
+        "positive": false
+      }
+    ]
+  },
+  "paginasWeb": [
+    {
+      "id": 1,
+      "categoria": "Recursos gráficos",
+      "descripcion": "Recursos gráficos que se deberán usar en su momento",
+      "fecha": "15/04/24 - 6:30 hrs.",
+      "tag": "Imágenes",
+      "color": "warning"
+    },
+    {
+      "id": 2,
+      "categoria": "Recursos gráficos",
+      "descripcion": "Recursos gráficos que se deberán usar en su momento",
+      "fecha": "15/04/24 - 6:30 hrs.",
+      "tag": "Imágenes",
+      "color": "warning"
+    },
+    {
+      "id": 3,
+      "categoria": "Recursos gráficos",
+      "descripcion": "Recursos gráficos que se deberán usar en su momento",
+      "fecha": "15/04/24 - 6:30 hrs.",
+      "tag": "Documento",
+      "color": "success"
+    },
+    {
+      "id": 4,
+      "categoria": "Recursos gráficos",
+      "descripcion": "Recursos gráficos que se deberán usar en su momento",
+      "fecha": "15/04/24 - 6:30 hrs.",
+      "tag": "Documento",
+      "color": "success"
+    }
+  ],
+  "usuarios": [
+    {
+      "nombre": "Miguel Liberato",
+      "email": "miguel@gmail.com",
+      "password": "123456"
+    },
+    {
+      "nombre": "Juan",
+      "email": "Juan123@gmail.com",
+      "password": "123456",
+      "id": 2
+    },
+    {
+      "nombre": "Franco",
+      "email": "franco@gmail.com",
+      "password": "585858",
+      "id": 3
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+.bg-register{
+    background: url('https://picsum.photos/1920/1080?blur=3') no-repeat center center;
+    background-size: cover; 
+}
+
+.bg-card{
+    width: 400px;
+    border-radius: 15px;
+    background-color: white;
+}
+
+.social-btn img{
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.social-btn img:hover {
+  transform: scale(1.15);
+}
+
+.terminos-link {
+  font-weight: bold;
+  color: #0d6efd; /* azul Bootstrap */
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.terminos-link:hover {
+  color: #0a58ca; /* azul más oscuro al pasar mouse */
+}

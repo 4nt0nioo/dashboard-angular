@@ -1,0 +1,19 @@
+.sidebar { width: 260px; min-width: 260px; height: 100vh; background: #fff; border-right: 1px solid #f1f1f1; }
+.main-container { height: 100vh; overflow-y: auto; }
+.top-header { height: 70px; }
+.logo-square { background: #2D3E8C; color: #fff; padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+.text-navy { color: #2a3042; }
+.custom-nav .nav-link { color: #545a6d; padding: 12px 24px; font-size: 14px; }
+
+/* Submenú */
+.sub-menu { background-color: #fcfcfd; padding-left: 10px; }
+.sub-menu .nav-link { padding: 8px 24px; font-size: 13px; color: #74788d; }
+.sub-active { background-color: #eef1fd !important; color: #556ee6 !important; border-radius: 8px; font-weight: 500; margin: 2px 15px 2px 0; }
+
+/* Badges */
+.bg-warning-subtle { background-color: #fff3cd !important; color: #856404 !important; }
+.bg-success-subtle { background-color: #d1e7dd !important; color: #0f5132 !important; }
+.bg-primary-subtle { background-color: #cfe2ff !important; color: #084298 !important; }
+
+.btn-navy { background-color: #2D3E8C; color: white; border: none; font-size: 14px; }
+.cursor-pointer { cursor: pointer; }

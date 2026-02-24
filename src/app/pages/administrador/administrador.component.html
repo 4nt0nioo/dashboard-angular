@@ -1,0 +1,250 @@
+<div class="d-flex h-100">
+  <nav class="sidebar shadow-sm">
+    <div class="brand-header d-flex align-items-center p-3 border-bottom">
+      <div class="logo-square me-2">LT</div>
+      <div class="brand-text">
+        <span class="fw-bold d-block text-navy" style="font-size: 14px;">LVL CONSULTING</span>
+      </div>
+      <i class="bi bi-list fs-4 ms-auto text-muted cursor-pointer"></i>
+    </div>
+
+    <div class="menu-content mt-3">
+      <p class="menu-label px-4 mb-2">Menu</p>
+      <ul class="nav flex-column custom-nav">
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" 
+            routerLink="/principal" 
+            style="cursor: pointer;">
+            <i class="bi bi-grid me-3"></i> 
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between">
+            <span><i class="bi bi-box-seam me-3"></i> Apps</span>
+            <i class="bi bi-chevron-right small"></i>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between align-items-center" routerLink="/sistemaweb" (click)="togglePaginasWeb()">
+            <span><i class="bi bi-display me-3"></i> Páginas webs</span>
+            <i class="bi" [ngClass]="isPaginasWebExpanded ? 'bi-chevron-down' : 'bi-chevron-right'"></i>
+          </a>
+          <ul class="nav flex-column sub-menu" *ngIf="isPaginasWebExpanded">
+            <li><a class="nav-link sub-active">Administrador</a></li>
+            <li><a class="nav-link">Recursos humanos</a></li>
+            <li><a class="nav-link">Estudios contables</a></li>
+            <li><a class="nav-link">Logística</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link d-flex justify-content-between">
+            <span><i class="bi bi-server me-3"></i> Servidores</span>
+            <i class="bi bi-chevron-right small"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="flex-grow-1 bg-light main-container">
+    <header class="top-header d-flex justify-content-between align-items-center bg-white shadow-sm px-4">
+      <div>
+        <h6 class="mb-0 fw-bold">¡Te damos la bienvenida Miguel!</h6>
+        <small class="text-muted">Lunes, 15 de abril, 2024</small>
+      </div>
+      <div class="d-flex align-items-center">
+        <div class="me-4 d-flex align-items-center small cursor-pointer">
+          <img src="https://flagcdn.com/w20/es.png" class="me-2" style="width: 18px;">
+          <span>Español</span> <i class="bi bi-chevron-down ms-1 small"></i>
+        </div>
+        <div class="icon-group d-flex gap-3 me-4 text-muted fs-5 border-end pe-4">
+          <i class="bi bi-grid-3x3-gap"></i><i class="bi bi-bell"></i><i class="bi bi-gear"></i>
+        </div>
+        <div class="d-flex align-items-center ms-2 text-end">
+          <div class="me-2">
+            <p class="mb-0 fw-bold small">Miguel Liberato</p>
+            <small class="text-muted" style="font-size: 10px;">CEO LVL Consulting</small>
+          </div>
+          <img src="https://placehold.co/32x32" class="rounded-circle border">
+          <i class="bi bi-chevron-down small ms-2"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-4">
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+          <h5 class="fw-bold text-navy mb-1">Nuevo formulario</h5>
+          <p class="text-muted small">Complete sus datos y continúe con los siguientes pasos.</p>
+        </div>
+        <button class="btn btn-navy px-4 d-flex align-items-center gap-2" 
+          data-bs-toggle="modal" 
+          data-bs-target="#contactoModal">
+          <i class="bi bi-save"></i> Guardar
+        </button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm p-4 h-100">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-muted">Nombre de categoría<span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-sm bg-light" placeholder="Introducir la categoría">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-muted">Nombre de categoría<span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-sm bg-light" placeholder="Introducir la categoría">
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold text-muted">Empresa<span class="text-danger">*</span></label>
+                <select class="form-select form-select-sm bg-light">
+                  <option selected>Seleccionar una empresa</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold text-muted">Tipo de empresa</label>
+                <select class="form-select form-select-sm bg-light">
+                  <option selected>Seleccionar tipo de empresa</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold text-muted">Tipo de empresa</label>
+                <select class="form-select form-select-sm bg-light">
+                  <option selected>Seleccionar tipo de empresa</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-bold text-muted">Descripción</label>
+                <textarea class="form-control bg-light" rows="6" placeholder="Escribe una descripción para la categoría"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm p-4 h-100">
+            <label class="form-label small fw-bold text-muted mb-4">Documentos</label>
+            <div class="dropzone-area d-flex flex-column align-items-center justify-content-center flex-grow-1 border rounded">
+              <div class="icon-upload-bg mb-3">
+                <i class="bi bi-file-earmark-arrow-up fs-2 text-primary"></i>
+              </div>
+              <button class="btn btn-navy btn-sm px-4 mb-2">Seleccionar archivos</button>
+              <p class="text-muted small">o arrastra y suelta los PDF aquí</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="contactoModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg p-3">
+      
+      <div class="modal-header border-0 pb-0">
+        <h6 class="modal-title fw-bold text-navy">Formulario de contacto</h6>
+        <button type="button" class="btn-close small" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="mb-4">
+          <label class="form-label small fw-bold text-muted mb-1">Nombre de formulario</label>
+          <input type="text" class="form-control form-control-sm bg-light border-0 py-2" placeholder="Introducir nombre del formulario">
+        </div>
+
+        <div class="mb-2">
+          <p class="mb-0 fw-bold small text-navy">Administrador</p>
+          <p class="text-muted" style="font-size: 11px;">Seleccione los campos que desea incluir en el formulario de contacto.</p>
+        </div>
+
+        <table class="table table-borderless align-middle mb-4">
+          <thead>
+            <tr class="text-muted small">
+              <th class="fw-normal">Campo</th>
+              <th class="fw-normal text-center">Mostrar</th>
+              <th class="fw-normal text-end">Obligatorio</th>
+            </tr>
+          </thead>
+          <tbody class="small">
+            <tr>
+              <td>Nombres y apellidos</td>
+              <td class="text-center"><input type="checkbox" class="form-check-input custom-check" checked></td>
+              <td class="text-end">
+                <div class="form-check form-switch d-inline-block">
+                  <input class="form-check-input" type="checkbox" role="switch">
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Número de teléfono</td>
+              <td class="text-center"><input type="checkbox" class="form-check-input custom-check"></td>
+              <td class="text-end">
+                <div class="form-check form-switch d-inline-block">
+                  <input class="form-check-input" type="checkbox" role="switch">
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Correo electrónico</td>
+              <td class="text-center"><input type="checkbox" class="form-check-input custom-check"></td>
+              <td class="text-end">
+                <div class="form-check form-switch d-inline-block">
+                  <input class="form-check-input" type="checkbox" role="switch" checked>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Nombre de empresa</td>
+              <td class="text-center"><input type="checkbox" class="form-check-input custom-check" checked></td>
+              <td class="text-end">
+                <div class="form-check form-switch d-inline-block">
+                  <input class="form-check-input" type="checkbox" role="switch" checked>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>País</td>
+              <td class="text-center"><input type="checkbox" class="form-check-input custom-check" checked></td>
+              <td class="text-end">
+                <div class="form-check form-switch d-inline-block">
+                  <input class="form-check-input" type="checkbox" role="switch" checked>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Mensaje</td>
+              <td class="text-center"><input type="checkbox" class="form-check-input custom-check" checked></td>
+              <td class="text-end">
+                <div class="form-check form-switch d-inline-block">
+                  <input class="form-check-input" type="checkbox" role="switch" checked>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mb-3">
+          <label class="form-label small fw-bold text-muted mb-1">Mensaje de agradecimiento</label>
+          <input type="text" class="form-control form-control-sm bg-light border-0 py-2" value="¡Gracias!">
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-bold text-muted">Términos y condiciones personalizados</span>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" checked>
+          </div>
+        </div>
+        <input type="text" class="form-control form-control-sm bg-light border-0 py-2 mb-4" placeholder="https:// Añadir enlace">
+
+        <div class="text-center">
+          <button type="button" class="btn btn-navy w-100 py-2 fw-bold">Crear formulario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

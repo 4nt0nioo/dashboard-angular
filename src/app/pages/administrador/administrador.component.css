@@ -1,0 +1,143 @@
+/* Sidebar Layout */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  background: #fff;
+  border-right: 1px solid #f1f1f1;
+  position: sticky;
+  top: 0;
+}
+
+.main-container {
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Header */
+.top-header { height: 70px; }
+
+/* Menu Styles */
+.menu-label {
+  font-size: 11px;
+  color: #a6b0cf;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.custom-nav .nav-link {
+  color: #545a6d;
+  padding: 10px 24px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sub-menu {
+  background-color: #fcfcfd;
+  padding-left: 15px;
+}
+
+.sub-menu .nav-link {
+  padding: 8px 24px;
+  font-size: 13px;
+  color: #74788d;
+}
+
+/* Item 'Administrador' Activo */
+.sub-active {
+  background-color: #eef1fd !important;
+  color: #556ee6 !important;
+  border-radius: 8px;
+  font-weight: 500;
+  margin: 5px 15px 5px 0;
+}
+
+/* UI Elements */
+.logo-square {
+  background: #2D3E8C;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.text-navy { color: #2D3E8C; }
+
+.btn-navy {
+  background-color: #2D3E8C;
+  color: white;
+  border: none;
+  font-size: 14px;
+}
+
+.btn-navy:hover { background-color: #1a2a6c; color: white; }
+
+/* Form Controls */
+.form-control, .form-select {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.form-control:focus, .form-select:focus {
+  box-shadow: none;
+  border-color: #556ee6;
+}
+
+/* Dropzone Area */
+.dropzone-area {
+  border: 2px dashed #e2e8f0 !important;
+  background-color: #f8fafc;
+  min-height: 300px;
+}
+
+.icon-upload-bg {
+  width: 60px;
+  height: 60px;
+  background: #eef1fd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor-pointer { cursor: pointer; }
+
+/* Color Navy principal */
+.text-navy { color: #1a2a6c; }
+.btn-navy { background-color: #1a2a6c; color: white; border: none; }
+
+/* Estilo de los Checkboxes cuadrados */
+.custom-check:checked {
+  background-color: #1a2a6c;
+  border-color: #1a2a6c;
+}
+
+/* Estilo de los Switches (Toggles) */
+.form-switch .form-check-input {
+  width: 2.5em;
+  background-color: #e2e8f0;
+  border: none;
+  cursor: pointer;
+}
+
+.form-switch .form-check-input:checked {
+  background-color: #1a2a6c;
+}
+
+/* Tabla sin bordes visibles pero con espaciado */
+.table td {
+  padding: 10px 0;
+  border: none;
+}
+
+/* Inputs con fondo gris suave */
+.bg-light {
+  background-color: #f8fafc !important;
+}
+
+.form-control:focus {
+  box-shadow: none;
+  background-color: #fff !important;
+  border: 1px solid #1a2a6c;
+}
